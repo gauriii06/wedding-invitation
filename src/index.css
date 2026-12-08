@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #c9a24b;
+  --gold-light: #f1d9a0;
+  --ivory: #fffaf0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Screens manage their own scrolling; the page itself never scrolls. */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+@keyframes sway {
+  from { transform: translate3d(0, -8px, 0) rotate(-4deg); }
+  to { transform: translate3d(0, 10px, 0) rotate(5deg); }
+}
+
+body {
+  margin: 0;
+  background: #fff6f8;
+  font-family: 'Jost', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Guard against horizontal overflow from decorative layers.
+   `clip` (unlike `hidden`) keeps position:sticky working inside sections. */
+section {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+@keyframes fx-fall {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.8; }
+  100% { transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(var(--rot, 360deg)); opacity: 0; }
+}
+
+@keyframes fx-rise {
+  0% { transform: translate3d(0, 108vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  85% { opacity: 0.7; }
+  100% { transform: translate3d(var(--drift, 40px), -14vh, 0) rotate(calc(var(--rot, 360deg) / 4)); opacity: 0; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(120deg, #9b7424, #f1d9a0 40%, #c9a24b 60%, #9b7424);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .neon-text {
+    text-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 32px rgba(236, 72, 153, 0.6);
+  }
+  .section-snap-pad {
+    padding-top: max(4rem, env(safe-area-inset-top));
+    padding-bottom: max(4rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Indian jaali-style repeating ornament (pure CSS, tiny) */
+.pattern-jaali {
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 38%, rgba(201, 162, 75, 0.22) 39%, rgba(201, 162, 75, 0.22) 42%, transparent 43%),
+    radial-gradient(circle at 0 0, transparent 38%, rgba(201, 162, 75, 0.22) 39%, rgba(201, 162, 75, 0.22) 42%, transparent 43%),
+    radial-gradient(circle at 100% 0, transparent 38%, rgba(201, 162, 75, 0.22) 39%, rgba(201, 162, 75, 0.22) 42%, transparent 43%),
+    radial-gradient(circle at 0 100%, transparent 38%, rgba(201, 162, 75, 0.22) 39%, rgba(201, 162, 75, 0.22) 42%, transparent 43%),
+    radial-gradient(circle at 100% 100%, transparent 38%, rgba(201, 162, 75, 0.22) 39%, rgba(201, 162, 75, 0.22) 42%, transparent 43%);
+  background-size: 44px 44px;
+}
+
+.pattern-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
