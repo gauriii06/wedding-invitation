@@ -1,4 +1,3 @@
-# Interactive Gujarati Wedding Invitation
 
 React + Vite + Tailwind + Framer Motion. Tap-to-open flow: envelope intro, then an event-selection screen with three cards, then a dedicated full-screen invitation for each event (Engagement, Sangeet, Wedding) with a back button.
 
